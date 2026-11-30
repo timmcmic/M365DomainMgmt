@@ -75,11 +75,10 @@ function remove-objectDependencies
         {
             out-logfile -string "Applications exist to process..."
 
-            update-applicationURI -applications $applications -domainName $domainName
-
             $exportFiles['Applications']=$exportFiles['Applications']+$attempt.tostring()
             out-xmlFile -itemToExport $applications -itemNameToExport $exportFiles.applications
 
+            update-applicationURI -applications $applications -domainName $domainName
         }
         else
         {
@@ -249,6 +248,7 @@ function remove-objectDependencies
 
         $attempt++
         out-logfile -string ("Updating attempt counter: "+$attempt.tostring())
+        start-sleepProgress -sleepString "Sleeping after pass before retrying..." -sleepSeconds 300
     }until((($applications.count -eq 0) -and ($usersUPN.count -eq 0) -and ($usersProxy.count -eq 0) -and $groupsProxy.count -eq 0) -or ($attempt -eq 5))
 
     if ($attempt -lt 5)
