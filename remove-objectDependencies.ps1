@@ -145,7 +145,7 @@ function remove-objectDependencies
 
             update-userUPN -userObjects $usersUPN -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
-            start-sleepProgress -sleepString "Sleeping to allow UPN changes to propogate" -sleepSeconds 300
+            #start-sleepProgress -sleepString "Sleeping to allow UPN changes to propogate" -sleepSeconds 300
 
             $global:htmlTime['EndProcessUserUPNAttempt'+$attempt.tostring()]=Get-Date
         }
@@ -169,7 +169,7 @@ function remove-objectDependencies
 
             update-usersPrimarySMTP -userObjects $usersProxy -domainName $domainName
 
-            start-sleepProgress -sleepString "Sleeping to allow user proxy address changes to propogate..." -sleepSeconds 300
+            #start-sleepProgress -sleepString "Sleeping to allow user proxy address changes to propogate..." -sleepSeconds 300
                         
             $global:htmlTime['EndProcessProxyAddressesAttempt'+$attempt.tostring()]=Get-Date
         }
@@ -240,7 +240,7 @@ function remove-objectDependencies
 
             update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName
 
-            start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
+            #start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
 
             $global:htmlTime['EndProcessGroupsProxy'+$attempt.tostring()]=Get-Date
 
