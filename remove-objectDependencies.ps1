@@ -248,8 +248,16 @@ function remove-objectDependencies
 
         $attempt++
         out-logfile -string ("Updating attempt counter: "+$attempt.tostring())
-        start-sleepProgress -sleepString "Sleeping after pass before retrying..." -sleepSeconds 300
-    }until((($applications.count -eq 0) -and ($usersUPN.count -eq 0) -and ($usersProxy.count -eq 0) -and $groupsProxy.count -eq 0) -or ($attempt -eq 5))
+
+        if (($applications.count -eq 0) -or ($usersUPN.count -eq 0) -or ($usersProxy.count -eq 0) -or ($groupsProxy.count -eq 0))
+        {
+            start-sleepProgress -sleepString "Sleeping after pass before retrying..." -sleepSeconds 300
+        }
+        else
+        {
+            out-logfile -string "Skipping sleep - no further work to wait for."
+        }
+    }until((($applications.count -eq 0) -and ($usersUPN.count -eq 0) -and ($usersProxy.count -eq 0) -and ($groupsProxy.count -eq 0)) -or ($attempt -eq 5))
 
     if ($attempt -lt 5)
     {
