@@ -65,30 +65,30 @@ function start-removeDomain
             out-logfile -string "Testing for status of domain."
 
             $test = get-mgDomain -domainID $domainName -errorAction Stop
-        }
+
+            $functionObject2.lastActionDateTime = $test.lastActionDateTime
+            $functionObject2.operation = $test.operation
+            $functionObject2.status = $test.status
+
+            out-logfile -string $test.status
+
+            if ($functionObject2.status.contains("Failed"))
+            {
+                out-logfile -string "Domain operation failed."
+
+                $global:htmlDomainRemovedFailedState.add($functionObject)
+
+                $isFailure=$TRUE
+            }
+            else
+            {
+                start-sleepProgress -sleepString "Sleeping and retesting domain removal status..." -sleepSeconds 15
+            }
+            }
         catch
         {
             out-logfile -string "Domain was not found on query - domain should be successfully removed."
             out-logfile -string $_.exception.message
-        }
-
-        $functionObject2.lastActionDateTime = $test.lastActionDateTime
-        $functionObject2.operation = $test.operation
-        $functionObject2.status = $test.status
-
-        out-logfile -string $test.status
-
-        if ($functionObject2.status.contains("Failed"))
-        {
-            out-logfile -string "Domain operation failed."
-
-            $global:htmlDomainRemovedFailedState.add($functionObject)
-
-            $isFailure=$TRUE
-        }
-        else
-        {
-            start-sleepProgress -sleepString "Sleeping and retesting domain removal status..." -sleepSeconds 15
         }
     }
     until((!(Get-MgDomain -domainID $domainName)) -or ($isFailure -eq $TRUE))
