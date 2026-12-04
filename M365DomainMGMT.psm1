@@ -556,8 +556,6 @@ Function Start-M365DomainManagement
             remove-objectDependencies -exportFiles $exportNames -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -domainName $domainName
 
             $global:htmlTime['EndTime']=Get-Date
-
-            output-globalObjects -exportFiles $exportNames
         }
         $domainOperations.GetVerificationRecords
         {
@@ -718,6 +716,8 @@ Function Start-M365DomainManagement
     $telemetryEventMetrics = @{
          TotalTime = $telemetryElapsedSeconds  
     }
+
+    output-globalObjects -exportFiles $exportNames
 
     send-TelemetryEvent -traceModuleName $traceModuleName -eventName $telemetryValues.telemetryEventName -eventMetrics $telemetryEventMetrics -eventProperties $telemetryEventProperties
 
