@@ -19,12 +19,13 @@ function generate-HTMLReport
             {
                 switch ($item.key)
                 {
-                    {$_ -eq "Promoted Domain Information" -or $_ -eq "Domain Information" -or $_ -eq "Converted Domain Information" -or $_ -eq "Verified Domain Information"} {
+                    {$_ -eq "Old Default Domain Info" -or $_ -eq "New Default Domain Info" -or $_ -eq "Promoted Domain Information" -or $_ -eq "Domain Information" -or $_ -eq "Converted Domain Information" -or $_ -eq "Verified Domain Information"} {
                         New-HTMLSection -HeaderText $item.key  {
                             New-HTMLList{
                                 new-htmlListItem -text ("Domain ID: "+$item.value.id) -FontSize 14
                                 New-HTMLListItem -text ("Authentication Type: "+$item.value.AuthenticationType) -FontSize 14
                                 New-HTMLListItem -text ("Default Domain: "+$item.value.IsDefault) -FontSize 14
+                                New-HTMLListItem -text ("Initial Domain: "+$item.value.IsInitial) -FontSize 14
                                 New-HTMLListItem -text ("Root Domain: "+$item.value.IsRoot) -FontSize 14 -nestedListItems {
                                     if ($item.value.isRoot -eq $false -and $item.value.isVerified -eq $true)
                                     {

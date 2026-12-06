@@ -4,6 +4,8 @@ function update-DefaultDomain
     (
         [Parameter(Mandatory = $false)]
         $newDefaultDomain = $NULL,
+        [Parameter(Mandatory = $false)]
+        $oldDefaultDomain = $NULL,
         [Parameter(Mandatory = $true)]
         $msGraphEnvironmentName,
         [Parameter(Mandatory = $true)]
@@ -19,6 +21,7 @@ function update-DefaultDomain
             out-logfile -string "Updating the specified domain to default."
             update-MGDomain -domainID $newDefaultDomain -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
+            $newDefaultDomainInfo = test-DomainName -domainName $newDefaultDomain
         }
         catch
         {
@@ -41,6 +44,7 @@ function update-DefaultDomain
             out-logfile -string "Updating the specified domain to default."
             update-MGDomain -domainID $onMicrosoft -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
+            $newDefaultDomainInfo = test-DomainName -domainName $onMicrosoft
         }
         catch
         {
@@ -49,4 +53,8 @@ function update-DefaultDomain
         }
     }
 
+    $oldDefaultDomainInfo = test-domainName -domainName $oldDefaultDomain
+
+    $global:htmlData['New Default Domain'] = $newDefaultDomainInfo
+    $global:htmlData['Old Default Domain'] = $oldDefaultDomainInfo
 }
