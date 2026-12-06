@@ -26,6 +26,7 @@ function get-DomainOperation
             write-host "8:  Test Domain Verification Records in Public DNS"
             write-host "9:  Display M365 DNS Records for Public DNS"
             write-host "10: Promote Sub Domain"
+            write-host "11: Update Default Domain"
 
             $selection = Read-Host
 
@@ -40,6 +41,7 @@ function get-DomainOperation
                 8 { $domainOperation = $domainOperations.TestDNS}
                 9 { $domainOperation = $domainOperations.DisplayDNSRecords}
                 10 { $domainOperation = $domainOperations.PromoteSubDomain}
+                11 { $domainOperation = $domainOperations.UpdateDefaultDomain}
                 default {out-logfile -string "Please select a valid option from the list on next run." -isError:$TRUE}
             }
         }
@@ -92,6 +94,11 @@ function get-DomainOperation
         {
             out-logfile -string "Remove delete operation specified"
             $domainOperation = $domainOperations.removeDelete
+        }
+        $domainOperation.UpdateDefaultDomain
+        {
+            out-logfile -string "Update default domain operation specified"
+            $domainOperation = $domainOperations.UpdateDefaultDomain
         }
     }
 

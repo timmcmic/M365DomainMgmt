@@ -245,6 +245,8 @@ Function Start-M365DomainManagement
     $domainOperations['TestDNS'] = "TestDNS"
     $domainOperations['DisplayDNSRecords'] = "DisplayDNSRecords"
     $domainOperations['PromoteSubDomain'] = "PromoteSubDomain"
+    $domainOperations['UpdateDefaultDomain'] = "UpdateDefaultDomain"
+
 
     #Create export table
 
