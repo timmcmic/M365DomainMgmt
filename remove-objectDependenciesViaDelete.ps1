@@ -162,11 +162,11 @@ function remove-objectDependenciesViaDelete
 
             $global:htmlTime['StartGroupSoftDelete'+$attempt.tostring()]=Get-Date
 
-            update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            update-groupsViaDelete -userObjects $groupsProxy -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
 
-            $global:htmlTime['EndProcessGroupsProxy'+$attempt.tostring()]=Get-Date
+            $global:htmlTime['EndGroupSoftDelete'+$attempt.tostring()]=Get-Date
 
         }
 
@@ -196,9 +196,9 @@ function remove-objectDependenciesViaDelete
         out-logfile -string "5 attempts to clean users and application dependencies exceeded - removal not attempted."
     }
     
-    $global:htmlTime['StartRevertSOAChange']=Get-Date
+    $global:htmlTime['StartSoftDeleteRestoration']=Get-Date
 
-    if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and (($dirSyncUsers.count -gt 0) -or ($dirSyncGroups.count -gt 0)))
+    if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and (($groupsUnified.count -gt 0) -or ($usersCombinedOriginal.count -gt 0)))
     {
         if ($dirSyncUsers.count -gt 0)
         {
