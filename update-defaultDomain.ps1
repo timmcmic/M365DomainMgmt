@@ -3,7 +3,7 @@ function update-DefaultDomain
     param 
     (
         [Parameter(Mandatory = $TRUE)]
-        $domainName = $NULL,
+        $domainName,
         [Parameter(Mandatory = $false)]
         $isRemove = $false,
         [Parameter(Mandatory = $true)]
@@ -23,7 +23,7 @@ function update-DefaultDomain
             out-logfile -string "Updating the specified domain to default."
             update-MGDomain -domainID $domainName -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
-            $newDefaultDomainInfo = test-DomainName -domainName $newDefaultDomain
+            $newDefaultDomainInfo = test-DomainName -domainName $domainName
         }
         catch
         {
