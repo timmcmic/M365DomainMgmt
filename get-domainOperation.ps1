@@ -104,5 +104,10 @@ function get-DomainOperation
 
     out-logfile -string "Exiting get-DomainOperation"
 
+    if ($domainOperation -eq "None")
+    {
+        out-logfile -string "The domain operation was not successfully obtained or a bad error occured - contact admin." -isError:$TRUE
+    }
+
     return $domainOperation
 }
