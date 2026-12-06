@@ -704,6 +704,40 @@ Function Start-M365DomainManagement
         {
             out-logfile -string "Not yet implemented" -isError:$TRUE
         }
+        $domainOperations.UpdateDefaultDomain
+        {
+            out-logfile -string "UpdateDefaultDomain"
+
+            out-logfile -string "Test to ensure that the domain is present."
+
+            $global:htmlTime['ObtainDomain']=Get-Date
+
+            try {
+                $domainInfo = test-domainName -domainName $domainName -errorAction STOP
+                $global:htmlData['Domain Information'] = $domainInfo
+            }
+            catch {
+                out-logfile -string $_.Exception.Message
+                out-logfile -string "Domain is not present in tenant - unable to promote sub domain." -isError:$true
+            }
+
+            if ($domainInfo.isVerified -eq $FALSE)
+            {
+                out-logfile -string "The domain is not verified - cannot proceed." -isError:$true
+            }
+            else
+            {   
+                out-logfile -string "The domain is verified - attempted updating default domain."
+            }
+
+            $global:htmlTime['ObtainNewDefaultDomain']=Get-Date
+
+            $newDefaultDomain = get-domainName -domainName "None" -newDefaultDomain $TRUE
+
+            $global:htmlTime['StartDomainUpdate']=Get-Date
+
+            update-defaultDomain -newDefaultDomain $newDefaultDomain -oldDefaultDomain $domainName -msGraphEnvironnmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+        }
     }
 
     $telemetryEndTime = get-universalDateTime
