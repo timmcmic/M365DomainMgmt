@@ -60,4 +60,6 @@ function update-DefaultDomain
 
     out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newdefaultdomain
     out-xmlFile -itemToExport $oldDefaultDomainInfo -itemNameToExport $exportnames.olddefaultdomain
+
+    out-logfile -string "Exiting update-DefaultDomain"
 }
