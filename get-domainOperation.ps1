@@ -42,8 +42,8 @@ function get-DomainOperation
                 7 { $domainOperation = $domainOperations.GetVerificationRecords}
                 8 { $domainOperation = $domainOperations.TestDNS}
                 9 { $domainOperation = $domainOperations.DisplayDNSRecords}
-                10 { $domainOperation = $domainOperations.PromoteSubDomain}
-                11 { $domainOperation = $domainOperations.UpdateDefaultDomain}
+                10 { $domainOperation = $domainOperations.DisplayDNSRecords}
+                11 { $domainOperation = $domainOperations.DisplayDNSRecords}
                 default {out-logfile -string "Please select a valid option from the list on next run." -isError:$TRUE}
             }
         }
