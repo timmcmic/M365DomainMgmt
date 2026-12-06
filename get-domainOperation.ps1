@@ -85,20 +85,10 @@ function get-DomainOperation
             out-logfile -string "Display DNS Records operations specified"
             $domainOperation = $domainOperations.DisplayDNSRecords
         }
-        $domainOperations.PromoteSubDomain
+        $domainOperations.RemoveDelete
         {
-            out-logfile -string "Promote Sub Domain operation specified"
-            $domainOperation = $domainOperations.PromoteSubDomain
-        }
-        $domainOperations.removeDelete
-        {
-            out-logfile -string "Remove delete operation specified"
-            $domainOperation = $domainOperations.removeDelete
-        }
-        $domainOperations.UpdateDefaultDomain
-        {
-            out-logfile -string "Update default domain operation specified"
-            $domainOperation = $domainOperations.UpdateDefaultDomain
+            out-logfile -string "Remove Delete operation specified"
+            $domainOperation = $domainOperations.RemoveDelete
         }
     }
 
