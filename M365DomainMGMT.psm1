@@ -275,6 +275,9 @@ Function Start-M365DomainManagement
     $exportNames['DomainRemoved']="DomainRemoved"
     $exportNames['PromotedSubDomain']="PromotedSubDomain"
     $exportNames['Applications']="Applications"
+    $exportNames['NewDefaultDomain']="NewDefaultDomain"
+    $exportNames['OldDefaultDomain']="OldDefaultDomain"
+
 
     $moduleNames = @{}
     $moduleNames['M365DomainManagement']="M365DomainMGMT"

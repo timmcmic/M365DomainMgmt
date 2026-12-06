@@ -9,7 +9,9 @@ function update-DefaultDomain
         [Parameter(Mandatory = $true)]
         $msGraphEnvironmentName,
         [Parameter(Mandatory = $true)]
-        $msGraphEnvironments
+        $msGraphEnvironments,
+        [Parameter(Mandatory = $true)]
+        $exportNames
     )
 
     out-logfile -string "Entering Update-DefaultDomain"
@@ -57,4 +59,7 @@ function update-DefaultDomain
 
     $global:htmlData['New Default Domain'] = $newDefaultDomainInfo
     $global:htmlData['Old Default Domain'] = $oldDefaultDomainInfo
+
+    out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newdefaultdomain
+    out-xmlFile -itemToExport $oldDefaultDomainInfo -itemNameToExport $exportnames.olddefaultdomain
 }
