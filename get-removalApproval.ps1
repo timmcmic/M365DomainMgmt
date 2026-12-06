@@ -47,7 +47,7 @@ function get-removalApproval
         out-logfile -string "Administrator has choosen to continue with the removal process..."
     }
 
-    if (!$removeViaDelete)
+    if ($removeViaDelete)
     {
         do {
         $result = Read-Host "Directory Synchronization Has Been Suspended"
