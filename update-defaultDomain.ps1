@@ -28,7 +28,25 @@ function update-DefaultDomain
     }
     else
     {
+        out-logfile -string "Entering Update-UsersPrimarySMTP"
 
+        out-logfile -string "Obtain the onmicrosoft.com domain name"
+
+        $onMicrosoft = get-onMicrosoft -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+
+        out-logfile -string ("Domain selected: "+$onMicrosoft)
+
+        try
+        {
+            out-logfile -string "Updating the specified domain to default."
+            update-MGDomain -domainID $onMicrosoft -isDefault:$TRUE -errorAction STOP
+            out-logfile -string "The specified domain was updated successfully."
+        }
+        catch
+        {
+            out-logfile -string "EXCEPTION_UNABLE_TO_UPDATE_DEFAULT_DOMAIN"
+            out-logfile -string $_ -isError:$TRUE
+        }
     }
 
 }
