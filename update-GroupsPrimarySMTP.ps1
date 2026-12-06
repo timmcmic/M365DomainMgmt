@@ -5,7 +5,11 @@ function update-groupsPrimarySMTP
         [Parameter(Mandatory = $true)]
         $userObjects,
         [Parameter(Mandatory = $true)]
-        $domainName
+        $domainName,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironmentName,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironments
     )
 
     $functionDomainName = "@"+$domainName

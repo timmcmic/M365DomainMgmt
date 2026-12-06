@@ -5,7 +5,11 @@ function update-applicationURI
         [Parameter(Mandatory = $true)]
         $applications,
         [Parameter(Mandatory = $true)]
-        $domainName
+        $domainName,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironmentName,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironments
     )
 
     out-logfile -string "Entering Update-applicationURI"

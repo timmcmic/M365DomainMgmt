@@ -78,7 +78,7 @@ function remove-objectDependencies
             $exportFiles['Applications']=$exportFiles['Applications']+$attempt.tostring()
             out-xmlFile -itemToExport $applications -itemNameToExport $exportFiles.applications
 
-            update-applicationURI -applications $applications -domainName $domainName
+            update-applicationURI -applications $applications -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
         }
         else
         {
@@ -167,7 +167,7 @@ function remove-objectDependencies
 
             $global:htmlTime['UpdateProxyAddressesAttempt'+$attempt.tostring()]=Get-Date
 
-            update-usersPrimarySMTP -userObjects $usersProxy -domainName $domainName
+            update-usersPrimarySMTP -userObjects $usersProxy -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow user proxy address changes to propogate..." -sleepSeconds 300
                         
@@ -238,7 +238,7 @@ function remove-objectDependencies
 
             $global:htmlTime['ProcessGroupsSMTP'+$attempt.tostring()]=Get-Date
 
-            update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName
+            update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
 

@@ -1,0 +1,34 @@
+function update-DefaultDomain
+{
+    param 
+    (
+        [Parameter(Mandatory = $false)]
+        $newDefaultDomain = $NULL,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironmentName,
+        [Parameter(Mandatory = $true)]
+        $msGraphEnvironments
+    )
+
+    out-logfile -string "Entering Update-DefaultDomain"
+
+    if ($newDefaultDomain -ne $NULL)
+    {
+        try
+        {
+            out-logfile -string "Updating the specified domain to default."
+            update-MGDomain -domainID $newDefaultDomain -isDefault:$TRUE -errorAction STOP
+            out-logfile -string "The specified domain was updated successfully."
+        }
+        catch
+        {
+            out-logfile -string "EXCEPTION_UNABLE_TO_UPDATE_DEFAULT_DOMAIN"
+            out-logfile -string $_ -isError:$TRUE
+        }
+    }
+    else
+    {
+
+    }
+
+}
