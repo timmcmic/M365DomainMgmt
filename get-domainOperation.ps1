@@ -90,12 +90,12 @@ function get-DomainOperation
             out-logfile -string "Promote Sub Domain operation specified"
             $domainOperation = $domainOperations.PromoteSubDomain
         }
-        $domainOperation.removeDelete
+        $domainOperations.removeDelete
         {
             out-logfile -string "Remove delete operation specified"
             $domainOperation = $domainOperations.removeDelete
         }
-        $domainOperation.UpdateDefaultDomain
+        $domainOperations.UpdateDefaultDomain
         {
             out-logfile -string "Update default domain operation specified"
             $domainOperation = $domainOperations.UpdateDefaultDomain
