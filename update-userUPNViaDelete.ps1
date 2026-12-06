@@ -86,5 +86,5 @@ function update-userUPNViaDelete
 
     write-progress -activity "Processing Recipient" -completed
 
-    out-logfile -string "Existing Update-UserUPN"
+    out-logfile -string "Existing Update-UserUPNViaDelete"
 }

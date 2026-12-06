@@ -224,6 +224,38 @@ function generate-HTMLReport
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
 
+            if ($global:HTMLUserSoftDeleteSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Soft Delete Users Success") {
+                    new-htmlTable -DataTable ($global:HTMLUserSoftDeleteSuccess | Select-Object ID,UPN,Name,ObjectType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLUserSoftDeleteErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Soft Delete Users Errors") {
+                    new-htmlTable -DataTable ($global:HTMLSoftDeleteErrors | Select-Object ID,UPN,Name,ObjectType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "Red" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLGroupSoftDeleteSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Soft Delete Groups Success") {
+                    new-htmlTable -DataTable ($global:HTMLUserSoftDeleteSuccess | Select-Object ID,Name,ObjectType,GroupType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLGroupSoftDeleteErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Soft Delete Groups Errors") {
+                    new-htmlTable -DataTable ($global:HTMLSoftDeleteErrors | Select-Object ID,Name,ObjectType,GroupType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "Red" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
             $global:htmlTime = $global:HTMLTime.GetEnumerator() | Sort-Object -property Value
 
             new-htmlSection -HeaderText ("Timline of Events"){

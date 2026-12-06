@@ -30,7 +30,7 @@ function update-applicationURIViaDelete
         out-logfile -string ("Processing URI: "+$application.identifierURIs)
 
         try {
-            remove-mgApplication -applicationID $application.id -errorAction STOP
+            remove-mgApplication -applicationID $application.id -confirm:$FALSE -errorAction STOP
 
             out-logfile -string "Updated URI successfully."
 

@@ -138,6 +138,12 @@ function remove-objectDependenciesViaDelete
 
         $groupsProxy = @(get-GraphGroups -domainName $domainName)
 
+        if ($attempt -eq 0)
+        {
+            out-logfile -string "Storing groups that are eligable for restoration."
+            $groupsUnified = $groupsProxy | where {$_.GroupType -eq "Unified"}
+        }
+
         out-logfile -string ("Count of groups with proxy address: "+$groupsProxy.count)
 
         #read-host "Press enter to continue..."
@@ -152,49 +158,9 @@ function remove-objectDependenciesViaDelete
 
             out-xmlFile -itemToExport $groupsProxy -itemNameToExport $exportFiles.GroupsProxy
 
-            if ($attempt -eq 0)
-            {
-                out-logfile -string "Groups were found that require processing - handle dir sync groups."
+            out-logfile -string "Start Deleting Groups."
 
-                $global:htmlTime['SplitDirSyncGroups']=Get-Date
-
-                $dirSyncGroups = @(split-GraphObjects -objectArray $groupsProxy -isDirSync:$true)
-
-                out-logfile -string ("Count of groups directory synced: "+$dirSyncGroups.count)
-
-                #read-host "Press enter to continue..."
-                
-                if ($dirSyncGroups.count -gt 0)
-                {
-                    $global:htmlTime['StartProcessDirSyncGroups']=Get-Date
-
-                    $global:htmlTime['ExportDirSyncGroups']=Get-Date
-
-                    out-xmlFile -itemToExport $dirSyncGroups -itemNameToExport $exportFiles.GroupsDirectorySync
-
-                    out-logfile -string "Directory sync groups present - change SOA."
-
-                    $global:htmlTime['ChangeGroupSOAToCloud']=Get-Date
-
-                    update-DirSyncStatus -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -Objects $dirSyncGroups -userOrGroup "Group"
-
-                    start-sleepProgress -sleepString "Sleeping to allow dirsync status to propogate" -sleepSeconds 300
-
-                    $global:htmlTime['EndProcessDirSyncGroups']=Get-Date
-                }
-                else 
-                {
-                    out-logfile -string "All users were cloud only - proceed."
-                }
-            }
-            else
-            {
-                out-logfile -string "Not first pass on groups - skipping dir sync check."
-            }
-
-            out-logfile -string "Update proxy addresses on groups."
-
-            $global:htmlTime['ProcessGroupsSMTP'+$attempt.tostring()]=Get-Date
+            $global:htmlTime['StartGroupSoftDelete'+$attempt.tostring()]=Get-Date
 
             update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
