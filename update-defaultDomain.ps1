@@ -24,6 +24,8 @@ function update-DefaultDomain
             update-MGDomain -domainID $domainName -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
             $newDefaultDomainInfo = test-DomainName -domainName $domainName
+            $global:htmlData['New Default Domain - Post Change'] = $newDefaultDomainInfo
+            out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newDefaultDomainPostChange
         }
         catch
         {
@@ -41,10 +43,18 @@ function update-DefaultDomain
 
         try
         {
+            $newDefaultDomainInfo = test-DomainName -domainName $onMicrosoft\
+            out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newDefaultDomainPreChange
+            $global:htmlData['New Default Domain - Pre Change'] = $newDefaultDomainInfo
             out-logfile -string "Updating the specified domain to default."
             update-MGDomain -domainID $onMicrosoft -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
             $newDefaultDomainInfo = test-DomainName -domainName $onMicrosoft
+            $oldDefaultDomainInfo = test-domainName -domainName $domainname
+            $global:htmlData['Old Default Domain - Post Change'] = $oldDefaultDomainInfo
+            $global:htmlData['New Default Domain - Post Change'] = $newDefaultDomainInfo
+            out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newDefaultDomainPostChange
+            out-xmlFile -itemToExport $oldDefaultDomainInfo -itemNameToExport $exportnames.OldDefaultDomainPostChange
         }
         catch
         {
@@ -53,10 +63,7 @@ function update-DefaultDomain
         }
     }
 
-    $oldDefaultDomainInfo = test-domainName -domainName $domainname
 
-    $global:htmlData['New Default Domain'] = $newDefaultDomainInfo
-    $global:htmlData['Old Default Domain'] = $oldDefaultDomainInfo
 
     out-xmlFile -itemToExport $newDefaultDomainInfo -itemNameToExport $exportnames.newdefaultdomain
     out-xmlFile -itemToExport $oldDefaultDomainInfo -itemNameToExport $exportnames.olddefaultdomain

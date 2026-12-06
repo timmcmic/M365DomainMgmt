@@ -275,8 +275,9 @@ Function Start-M365DomainManagement
     $exportNames['DomainRemoved']="DomainRemoved"
     $exportNames['PromotedSubDomain']="PromotedSubDomain"
     $exportNames['Applications']="Applications"
-    $exportNames['NewDefaultDomain']="NewDefaultDomain"
-    $exportNames['OldDefaultDomain']="OldDefaultDomain"
+    $exportNames['NewDefaultDomainPreChange']="NewDefaultDomainPreChange"
+    $exportNames['NewDefaultDomainPostChange']="NewDefaultDomainPostChange"
+    $exportNames['OldDefaultDomainPostChange']="OldDefaultDomainPostChange"
 
 
     $moduleNames = @{}
