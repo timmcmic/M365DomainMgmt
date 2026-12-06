@@ -703,7 +703,7 @@ Function Start-M365DomainManagement
         }
         $domainOperation.removeDelete
         {
-            out-logfile -string "Function not yet implemented."
+            out-logfile -string "Function not yet implemented." -isError:$TRUE
         }
         $domainOperations.UpdateDefaultDomain
         {
