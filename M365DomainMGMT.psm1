@@ -136,7 +136,7 @@ Function Start-M365DomainManagement
         [Parameter(Mandatory=$false)]
         [string]$domainName="None",
         [Parameter(Mandatory = $false)]
-        [ValidateSet("None","New","NewWOConfirm","Remove","Confirm","ForceTakeOver","GetVerificationRecords","TestDNS","DisplayDNSRecords","PromoteSubDomain","PasswordExpiration","UpdateDefaultDomain")]
+        [ValidateSet("None","New","NewWOConfirm","Remove","Confirm","ForceTakeOver","GetVerificationRecords","TestDNS","DisplayDNSRecords","PromoteSubDomain","PasswordExpiration","UpdateDefaultDomain","RemoveDelete")]
         [string]$domainOperation="None",
         [Parameter(Mandatory = $false)]
         [string]$customDNSServer="None",
