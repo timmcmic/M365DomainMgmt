@@ -556,6 +556,11 @@ Function Start-M365DomainManagement
             $domainInfo = convert-AuthenticationMethod -domainName $domainName -exportFile $exportNames.PostManagedChange -domainInfo $domainInfo
             $global:htmlData['Converted Domain Information'] = $domainInfo
 
+            if ($domainInfo.isDefault -eq $TRUE)
+            {
+                update-defaultDomain -oldDefaultDomain $domainName -msGraphEnvironnmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+            }
+
             $global:htmlTime['BeginDomainRemoval']=Get-Date
 
             remove-objectDependencies -exportFiles $exportNames -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -domainName $domainName
