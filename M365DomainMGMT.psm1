@@ -558,7 +558,7 @@ Function Start-M365DomainManagement
 
             if ($domainInfo.isDefault -eq $TRUE)
             {
-            update-defaultDomain -domainName $domainName -isRemove:$TRUE -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+                update-defaultDomain -domainName $domainName -isRemove:$TRUE -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
             }
 
             $global:htmlTime['BeginDomainRemoval']=Get-Date
