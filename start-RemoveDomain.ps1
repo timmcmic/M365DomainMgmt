@@ -91,7 +91,7 @@ function start-removeDomain
             out-logfile -string $_.exception.message
         }
     }
-    until((!(Get-MgDomain -domainID $domainName)) -or ($isFailure -eq $TRUE))
+    until((!(Get-MgDomain -domainID $domainName -errorAction SilentlyContinue)) -or ($isFailure -eq $TRUE))
 
     if ($isFailure -eq $FALSE)
     {
