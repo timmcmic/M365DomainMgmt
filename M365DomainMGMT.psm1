@@ -558,7 +558,7 @@ Function Start-M365DomainManagement
 
             if ($domainInfo.isDefault -eq $TRUE)
             {
-                update-defaultDomain -oldDefaultDomain $domainName -msGraphEnvironnmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+            update-defaultDomain -domainName $domainName -isRemove:$TRUE -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
             }
 
             $global:htmlTime['BeginDomainRemoval']=Get-Date
@@ -730,11 +730,9 @@ Function Start-M365DomainManagement
                 out-logfile -string "The domain is verified - attempted updating default domain."
             }
 
-            $global:htmlTime['ObtainNewDefaultDomain']=Get-Date
-
             $global:htmlTime['StartDomainUpdate']=Get-Date
 
-            update-defaultDomain -newDefaultDomain $newDefaultDomain -oldDefaultDomain $domainName -msGraphEnvironnmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+            update-defaultDomain -domainName $domainName -isRemove:$FALSE -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
         }
     }
 
