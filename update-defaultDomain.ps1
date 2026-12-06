@@ -2,10 +2,10 @@ function update-DefaultDomain
 {
     param 
     (
+        [Parameter(Mandatory = $TRUE)]
+        $domainName = $NULL,
         [Parameter(Mandatory = $false)]
-        $newDefaultDomain = $NULL,
-        [Parameter(Mandatory = $false)]
-        $oldDefaultDomain = $NULL,
+        $isRemove = $false,
         [Parameter(Mandatory = $true)]
         $msGraphEnvironmentName,
         [Parameter(Mandatory = $true)]
@@ -16,12 +16,12 @@ function update-DefaultDomain
 
     out-logfile -string "Entering Update-DefaultDomain"
 
-    if ($newDefaultDomain -ne $NULL)
+    if ($isRemove -eq $False)
     {
         try
         {
             out-logfile -string "Updating the specified domain to default."
-            update-MGDomain -domainID $newDefaultDomain -isDefault:$TRUE -errorAction STOP
+            update-MGDomain -domainID $domainName -isDefault:$TRUE -errorAction STOP
             out-logfile -string "The specified domain was updated successfully."
             $newDefaultDomainInfo = test-DomainName -domainName $newDefaultDomain
         }
@@ -33,8 +33,6 @@ function update-DefaultDomain
     }
     else
     {
-        out-logfile -string "Entering Update-UsersPrimarySMTP"
-
         out-logfile -string "Obtain the onmicrosoft.com domain name"
 
         $onMicrosoft = get-onMicrosoft -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
@@ -55,7 +53,7 @@ function update-DefaultDomain
         }
     }
 
-    $oldDefaultDomainInfo = test-domainName -domainName $oldDefaultDomain
+    $oldDefaultDomainInfo = test-domainName -domainName $domainname
 
     $global:htmlData['New Default Domain'] = $newDefaultDomainInfo
     $global:htmlData['Old Default Domain'] = $oldDefaultDomainInfo
