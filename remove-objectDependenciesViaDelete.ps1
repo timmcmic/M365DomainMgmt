@@ -129,7 +129,7 @@ function remove-objectDependenciesViaDelete
 
             $global:htmlTime['SoftDeleteUsers'+$attempt.tostring()]=Get-Date
 
-            
+            update-userUPNViaDelete -userObjects $usersCombined -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
         }
 
         out-logfile -string "Start group processing..."
