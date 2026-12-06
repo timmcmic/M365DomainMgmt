@@ -12,7 +12,15 @@ function update-userUPN
         $msGraphEnvironments
     )
 
-    out-logfile -string "Entering Update-UserUPNViaDelete"
+    $functionDomainName = "@"+$domainName
+
+    out-logfile -string "Entering Update-UserUPN"
+
+    out-logfile -string "Obtain the onmicrosoft.com domain name"
+
+    $onMicrosoft = get-onMicrosoft -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+
+    $onMicrosoft = "@"+$onMicrosoft
 
     $errorArray=@()
 
@@ -23,6 +31,7 @@ function update-userUPN
         $functionObject = New-Object PSObject -Property @{
             ID = $user.id
             UPN = $user.userPrincipalName
+            NewUPN = "None"
             Name = $user.displayName    
             ObjectType = "User"
             ErrorMessage = "None"
@@ -36,20 +45,42 @@ function update-userUPN
 
         out-logfile -string ("Processing ID: "+$user.id)
 
+        $tempUPN = $user.userPrincipalName.replace($functionDomainName,$onMicrosoft)
+
+        out-logfile -string $tempUPN
+
         try {
-            remove-mgUser -userID $user.id -confirm:$FALSE -errorAction Stop
+            update-mgUser -userID $user.id -UserPrincipalName $tempUPN -errorAction Stop
 
-            out-logfile -string "User soft deleted successfully."
+            out-logfile -string "UPN updated successfully."
 
-            $global:HTMLUserSoftDeleteSuccess.add($functionObject)
+            $functionObject.newUPN = $tempUPN
+
+            $global:HTMLUPNRenameSuccess.add($functionObject)
         }
         catch {
-            out-logfile -string "Error soft deleting user."
-            out-logfile -string $_.Exception.Message
+            out-logfile -string "Assuming the current UPN is in use."
 
-            $functionObject.errorMessage = $_.Exception.Message
+            $tempUser = $user.userPrincipalName.split("@")
 
-            $global:HTMLUserSoftDeleteErrors.add($functionObject)
+            $tempPrefix = $tempUser[0]+"-"+(Get-Random -Minimum 100 -Maximum 5000).tostring()
+
+            $tempUPN.replace($tempUser[0],$tempPrefix)
+
+            try {
+                update-mgUser -userID $user.id -UserPrincipalName $tempUPN -errorAction Stop
+
+                $functionObject.newUPN = $tempUPN
+            }
+            catch {
+                out-logfile -string "Error must be something other than duplicate upn"
+                out-logfile -string $_.Exception.Message
+
+                $functionObject.newUPN = $tempUPN
+                $functionObject.errorMessage = $_.Exception.Message
+
+                $global:HTMLUPNRenameErrors.add($functionObject)
+            }
         }
     }
 
