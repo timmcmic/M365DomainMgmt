@@ -736,7 +736,7 @@ Function Start-M365DomainManagement
 
             try {
                 $newDefaultDomaininfo = test-domainName -domainName $newDefaultDomain -errorAction STOP
-                $global:htmlData['New Default Domain Information'] = $newDefaultDomaininfo
+                $global:htmlData['New Default Domain Information Pre Update'] = $newDefaultDomaininfo
             }
             catch {
                 out-logfile -string $_.Exception.Message
