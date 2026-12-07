@@ -66,7 +66,7 @@ function remove-objectDependenciesViaDelete
         if ($attempt -eq 0)
         {
             out-logfile -string "Retaining the original list for restoration."
-            $usersCombinedOriginal = $usersCombined
+            $usersCombinedOriginal = $usersCombined + $applications
         }
         else
         {
@@ -123,10 +123,6 @@ function remove-objectDependenciesViaDelete
             out-logfile -string "No users with an associated UPN found."
         }
 
-        out-logfile -string "Adjusting the users proxy list to account for previously removed users."
-
-        $usersProxy = Compare-Object -referenceObject $usersProxy -differenceObject $usersUPN -property "ID" -passThru | where-object { $_.SideIndicator -eq "<=" }
-
         out-logfile -string $usersProxy.count   
 
         if ($usersProxy.count -gt 0)
@@ -139,6 +135,23 @@ function remove-objectDependenciesViaDelete
 
             $exportFiles['UsersSMTP']=$exportFiles['UsersSMTP']+$attempt.tostring()
             out-xmlFile -itemToExport $usersProxy -itemNameToExport $exportFiles.UsersSMTP
+
+            out-logfile -string "Adjusting the users proxy list to account for previously removed users."
+
+            $usersProxy = Compare-Object -referenceObject $usersProxy -differenceObject $usersUPN -property "ID" -passThru | where-object { $_.SideIndicator -eq "<=" }
+
+            out-logfile -string $usersProxy.count   
+
+            if ($usersProxy.count -gt 0)
+            {
+                $global:htmlTime['UpdateUserProxyAddressesAttempt'+$attempt.tostring()]=Get-Date
+
+                update-UsersPrimarySMTPViaDelete -userObjects $usersProxy -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            }
+            else 
+            {
+                out-logfile -string "No users with an associated proxy address found."
+            }
 
             $global:htmlTime['UpdateProxyAddressesAttempt'+$attempt.tostring()]=Get-Date
 
