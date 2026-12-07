@@ -184,7 +184,7 @@ function generate-removeHTML
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "Red" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
 
-             if ($global:HTMLSecondarySMTPRemoveSuccess.count -gt 0)
+            if ($global:HTMLSecondarySMTPRemoveSuccess.count -gt 0)
             {
                 new-htmlSection -headerText ("Secondary Address Removal Success") {
                     new-htmlTable -DataTable ($global:HTMLSecondarySMTPRemoveSuccess | Select-Object Id,AddressRemoved,Name,ObjectType) -Filtering {
@@ -196,6 +196,22 @@ function generate-removeHTML
             {
                 new-htmlSection -headerText ("Secondary Address Removal Failures") {
                     new-htmlTable -DataTable ($global:HTMLSecondarySMTPRemoveErrors | Select-Object Id,AddressRemoved,Name,ObjectType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRemoveSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("User Soft Deleted Success") {
+                    new-htmlTable -DataTable ($global:HTMLRemoveSuccess | Select-Object Id,UPN,Name,ObjectType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRemoveErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("User Soft Deleted Failures") {
+                    new-htmlTable -DataTable ($global:HTMLRemoveErrors | Select-Object Id,UPN,Name,ObjectType,ErrorMessage) -Filtering {
                     } -AutoSize
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
