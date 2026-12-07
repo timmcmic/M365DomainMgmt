@@ -58,6 +58,10 @@ function get-GraphURL
     {
         $returnURL = "https://"+$baseURL+"/beta/groups/"+$id+"/onPremisesSyncBehavior"
     }
+    elseif ($userOrGroup -eq "Remove")
+    {
+        $returnURL = "https://"+$baseURL+"/beta/directory/deletedItems/"+$id+"/restore"
+    }
 
     out-logfile -string $returnURL
 

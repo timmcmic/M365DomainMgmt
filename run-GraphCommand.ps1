@@ -9,10 +9,26 @@ function run-graphCommand
         [Parameter(Mandatory = $true)]
         $get = $false,
         [Parameter(Mandatory = $true)]
-        $patch = $false
+        $patch = $false,
+        [Parameter(Mandatory = $false)]
+        $remove = $false
     )
 
-    if ($patch -eq $TRUE)
+    if ($remove -eq $TRUE)
+    {
+        $body = @{ autoReconcileProxyConflict = $true}
+
+        try {
+            $body = $body | ConvertTo-Json -ErrorAction Stop
+        }
+        catch {
+            out-logfile -string $_
+            out-logfile -string "Unable to convert body paramters to json." -isError:$true
+        }
+
+        Invoke-MgGraphRequest -Method "Post" -Uri $url -body $body -errorAction STOP
+    }
+    elseif ($patch -eq $TRUE)
     {
         $body = @{}
 

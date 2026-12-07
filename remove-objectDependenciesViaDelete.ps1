@@ -233,7 +233,7 @@ function remove-objectDependenciesViaDelete
 
     if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and $usersCombinedOriginal.count -gt 0)
     {
-        
+        restore-softDeletedObjects -userObjects $usersCombinedOriginal -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
     }
     elseif ($global:HTMLDomainRemoved[0].errorMessage -ne "None" -and (($dirSyncUsers.count -gt 0) -or ($dirSyncGroups.count -gt 0)))
     {
