@@ -190,6 +190,14 @@ function remove-objectDependenciesViaDelete
 
         }
 
+        if ($attempt -eq 0)
+        {
+            out-logfile -string "Combining the objects that require restoration."
+            $usersCombinedOriginal = $usersCombinedOriginal + $unifiedGroupsProxy
+            out-logfile -string $usersCombinedOriginal.count
+            out-xmlFile -itemToExport $usersCombinedOriginal -itemNameToExport $exportFiles.RestorableObjects
+        }
+
         $attempt++
         out-logfile -string ("Updating attempt counter: "+$attempt.tostring())
 

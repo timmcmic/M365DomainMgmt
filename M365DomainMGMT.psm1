@@ -279,6 +279,7 @@ Function Start-M365DomainManagement
     $exportNames['NewDefaultDomainPostChange']="NewDefaultDomainPostChange"
     $exportNames['OldDefaultDomainPostChange']="OldDefaultDomainPostChange"
     $exportNames['UsersCombined']="UsersCombined"
+    $exportNames['RestorableObjects']="RestorableObjects"
 
     $moduleNames = @{}
     $moduleNames['M365DomainManagement']="M365DomainMGMT"
