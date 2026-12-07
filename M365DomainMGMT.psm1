@@ -123,7 +123,7 @@ Function Start-M365DomainManagement
         [ValidateSet("Application.ReadWrite.All","Application.ReadWrite.OwnedBy")]
         [string]$msGraphApplicationPermissions="Application.ReadWrite.All",
         [Parameter(Mandatory=$false)]
-        [ValidateSet("Directory.ReadWrite.All","Directory.Read.All","Group-XTenantIdentitySync.Read.All","Group.ManageProtection.All")]
+        [ValidateSet("Group-NestingSupport.ReadWrite.All","Group.ReadBasic.All","Directory.Read.All","Directory.ReadWrite.All","Group-PreferredDataLocation.ReadWrite.All","Group.ManageProtection.ReadWrite.All","Group.Read.All","Group.ReadWrite.All","GroupMember.Read.All")]
         [string]$msGraphGroupPermissions="Directory.ReadWrite.All",
         #Define Exchange Online connection information
         [Parameter(Mandatory = $false)]
