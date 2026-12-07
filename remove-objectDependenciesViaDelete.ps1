@@ -123,6 +123,12 @@ function remove-objectDependenciesViaDelete
             out-logfile -string "No users with an associated UPN found."
         }
 
+        out-logfile -string "Adjusting the users proxy list to account for previously removed users."
+
+        $usersProxy = $usersProxy | where-Object { $_ -notIn $usersUPN }
+
+        out-logfile -string $usersProxy.count   
+
         if ($usersProxy.count -gt 0)
         {
             $global:htmlTime['BeginProcessUserSMTPAddressesAttempt'+$attempt.tostring()]=Get-Date
@@ -136,7 +142,7 @@ function remove-objectDependenciesViaDelete
 
             $global:htmlTime['UpdateProxyAddressesAttempt'+$attempt.tostring()]=Get-Date
 
-            update-usersPrimarySMTP -userObjects $usersProxy -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            update-userUPNViaDelete -userObjects $usersProxy -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow user proxy address changes to propogate..." -sleepSeconds 300
                         
@@ -151,6 +157,15 @@ function remove-objectDependenciesViaDelete
 
         out-logfile -string ("Count of groups with proxy address: "+$groupsProxy.count)
 
+        if ($attempt -eq 0)
+        {
+            out-logfile -string "Retaining the original list of unified groups for restoration."
+
+            $unifiedGroupsProxy = $groupsProxy | where-object { $_.groupTypes -contains "Unified" }
+
+            out-logfile -string $unifiedGroupsProxy.count
+        }
+
         #read-host "Press enter to continue..."
 
         if ($groupsProxy.count -gt 0)
@@ -163,51 +178,11 @@ function remove-objectDependenciesViaDelete
 
             out-xmlFile -itemToExport $groupsProxy -itemNameToExport $exportFiles.GroupsProxy
 
-            if ($attempt -eq 0)
-            {
-                out-logfile -string "Groups were found that require processing - handle dir sync groups."
-
-                $global:htmlTime['SplitDirSyncGroups']=Get-Date
-
-                $dirSyncGroups = @(split-GraphObjects -objectArray $groupsProxy -isDirSync:$true)
-
-                out-logfile -string ("Count of groups directory synced: "+$dirSyncGroups.count)
-
-                #read-host "Press enter to continue..."
-                
-                if ($dirSyncGroups.count -gt 0)
-                {
-                    $global:htmlTime['StartProcessDirSyncGroups']=Get-Date
-
-                    $global:htmlTime['ExportDirSyncGroups']=Get-Date
-
-                    out-xmlFile -itemToExport $dirSyncGroups -itemNameToExport $exportFiles.GroupsDirectorySync
-
-                    out-logfile -string "Directory sync groups present - change SOA."
-
-                    $global:htmlTime['ChangeGroupSOAToCloud']=Get-Date
-
-                    update-DirSyncStatus -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -Objects $dirSyncGroups -userOrGroup "Group"
-
-                    start-sleepProgress -sleepString "Sleeping to allow dirsync status to propogate" -sleepSeconds 300
-
-                    $global:htmlTime['EndProcessDirSyncGroups']=Get-Date
-                }
-                else 
-                {
-                    out-logfile -string "All users were cloud only - proceed."
-                }
-            }
-            else
-            {
-                out-logfile -string "Not first pass on groups - skipping dir sync check."
-            }
-
             out-logfile -string "Update proxy addresses on groups."
 
             $global:htmlTime['ProcessGroupsSMTP'+$attempt.tostring()]=Get-Date
 
-            update-groupsPrimarySMTP -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            update-groupsPrimarySMTPViaDelete -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
 

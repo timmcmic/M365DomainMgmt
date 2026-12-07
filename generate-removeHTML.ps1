@@ -216,6 +216,22 @@ function generate-removeHTML
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
 
+            if ($global:HTMLGroupRemoveSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Group Removal Success") {
+                    new-htmlTable -DataTable ($global:HTMLGroupRemoveSuccess | Select-Object Id,Name,GroupTypes,ObjectType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLGroupRemoveErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Group Removal Failures") {
+                    new-htmlTable -DataTable ($global:HTMLGroupRemoveErrors | Select-Object Id,Name,GroupTypes,ObjectType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
             $global:htmlTime = $global:HTMLTime.GetEnumerator() | Sort-Object -property Value
 
             new-htmlSection -HeaderText ("Domain Removal Timeline"){
