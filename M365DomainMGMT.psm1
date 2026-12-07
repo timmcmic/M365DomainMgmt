@@ -725,7 +725,7 @@ Function Start-M365DomainManagement
 
             promote-subDomain -domainInfo $domainInfo -exportFile $exportNames
         }
-        $domainOperation.removeDelete
+        $domainOperations.removeDelete
         {
             out-logfile -string "RemoveViaDelete"
 
