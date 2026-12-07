@@ -88,54 +88,11 @@ function remove-objectDependenciesViaDelete
             $exportFiles['Applications']=$exportFiles['Applications']+$attempt.tostring()
             out-xmlFile -itemToExport $applications -itemNameToExport $exportFiles.applications
 
-            update-applicationURI -applications $applications -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            update-applicationURIViaDelete -applications $applications -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
         }
         else
         {
             out-logfile -string "No application URIs required updating..."
-        }
-
-        out-logfile -string "Determine all objects that require directory sync disabled."
-
-        if (($usersCombined.count -gt 0) -and ($attempt -eq 0))
-        {
-            out-logfile -string "Users were returned - split into dir sync and non dir synced users."
-
-            $global:htmlTime['SplitDirSyncUsers']=Get-Date
-
-            $dirSyncUsers = @(split-GraphObjects -objectArray $usersCombined -isDirSync:$true)
-
-            out-logfile -string ("Directory synced users: "+$dirSyncUsers.count)
-
-            #read-host "Press enter to continue..."
-
-            if ($dirSyncUsers.count -gt 0)
-            {
-                $global:htmlTime['BeginProcessDirSyncUsers']=Get-Date
-
-                $global:htmlTime['ExportDirSyncUsers']=Get-Date
-
-                out-xmlFile -itemToExport $dirSyncUsers -itemNameToExport $exportFiles.UsersDirectorySync
-
-                out-logfile -string "Directory sync users present - change SOA."
-
-                $global:htmlTime['ChangeSOAtoCloud']=Get-Date
-
-                update-DirSyncStatus -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -Objects $dirSyncUsers -userOrGroup "User"
-
-                start-sleepProgress -sleepString "Sleeping to allow dirsync status to propogate" -sleepSeconds 300
-
-                $global:htmlTime['EndProcessDirSyncUsers']=Get-Date
-
-            }
-            else 
-            {
-                out-logfile -string "All users were cloud only - proceed."
-            }
-        }
-        else 
-        {
-        out-logfile -string "No objects meeting the domain criteria were discovered."
         }
 
         $usersCombined = @()
@@ -154,6 +111,8 @@ function remove-objectDependenciesViaDelete
             $global:htmlTime['UpdateUserUPNAttempt'+$attempt.tostring()]=Get-Date
 
             update-userUPN -userObjects $usersUPN -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+
+            update-userUPNViaDelete -userObjects $usersUPN -domainName $domainName -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow UPN changes to propogate" -sleepSeconds 300
 
