@@ -703,7 +703,36 @@ Function Start-M365DomainManagement
         }
         $domainOperation.removeDelete
         {
-            out-logfile -string "Function not yet implemented." -isError:$TRUE
+            out-logfile -string "RemoveViaDelete"
+
+            $global:htmlTime['GetRemovalApproval']=Get-Date
+            
+            get-removalApproval -removeViaDelete:$TRUE
+
+            $global:htmlTime['GetDomainInfo']=Get-Date
+
+            $domainInfo = test-DomainName -domainName $domainName
+            $global:htmlData['Domain Information'] = $domainInfo
+
+            $global:htmlTime['ExportDomainInfo']=Get-Date
+
+            out-xmlFile -itemToExport $domainInfo -itemNameToExport $exportNames.domainInfo
+
+            $global:htmlTime['ConvertAuthenticationMethod']=Get-Date
+
+            $domainInfo = convert-AuthenticationMethod -domainName $domainName -exportFile $exportNames.PostManagedChange -domainInfo $domainInfo
+            $global:htmlData['Converted Domain Information'] = $domainInfo
+
+            if ($domainInfo.isDefault -eq $TRUE)
+            {
+                update-defaultDomain -domainName $domainName -isRemove:$TRUE -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -exportNames $exportNames
+            }
+
+            $global:htmlTime['BeginDomainRemoval']=Get-Date
+
+            remove-objectDependenciesViaDelete -exportFiles $exportNames -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -domainName $domainName
+
+            $global:htmlTime['EndTime']=Get-Date
         }
         $domainOperations.UpdateDefaultDomain
         {
