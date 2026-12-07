@@ -1,4 +1,4 @@
-function update-groupsPrimarySMTPViaDelete
+function update-GroupsPrimarySMTPViaDelete
 {
     param 
     (

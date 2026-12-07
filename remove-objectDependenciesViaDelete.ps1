@@ -182,7 +182,7 @@ function remove-objectDependenciesViaDelete
 
             $global:htmlTime['ProcessGroupsSMTP'+$attempt.tostring()]=Get-Date
 
-            update-groupsPrimarySMTPViaDelete -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
+            update-GroupsPrimarySMTPViaDelete -userObjects $groupsProxy -domainName $domainName  -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments
 
             #start-sleepProgress -sleepString "Sleeping to allow group SMTP proxy address changes to propogate..." -sleepSeconds 300
 
