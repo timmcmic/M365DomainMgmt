@@ -229,7 +229,7 @@ function remove-objectDependenciesViaDelete
         out-logfile -string "5 attempts to clean users and application dependencies exceeded - removal not attempted."
     }
     
-    $global:htmlTime['StartRevertSOAChange']=Get-Date
+    $global:htmlTime['StartRestoreSoftDeletedObjects']=Get-Date
 
     if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and $usersCombinedOriginal.count -gt 0)
     {
