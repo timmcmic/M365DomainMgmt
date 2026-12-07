@@ -232,6 +232,22 @@ function generate-removeHTML
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
 
+            if ($global:HTMLRestoreSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Object Restore Success") {
+                    new-htmlTable -DataTable ($global:HTMLRestoreSuccess | Select-Object Id,Name) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRestoreErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Object Restore Failures") {
+                    new-htmlTable -DataTable ($global:HTMLRestoreErrors | Select-Object Id,Name,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
             $global:htmlTime = $global:HTMLTime.GetEnumerator() | Sort-Object -property Value
 
             new-htmlSection -HeaderText ("Domain Removal Timeline"){
