@@ -224,6 +224,54 @@ function generate-HTMLReport
                 }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
             }
 
+            if ($global:HTMLRemoveSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("User Soft Deleted Success") {
+                    new-htmlTable -DataTable ($global:HTMLRemoveSuccess | Select-Object Id,UPN,Name,ObjectType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRemoveErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("User Soft Deleted Failures") {
+                    new-htmlTable -DataTable ($global:HTMLRemoveErrors | Select-Object Id,UPN,Name,ObjectType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLGroupRemoveSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Group Removal Success") {
+                    new-htmlTable -DataTable ($global:HTMLGroupRemoveSuccess | Select-Object Id,Name,GroupTypes,ObjectType) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLGroupRemoveErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Group Removal Failures") {
+                    new-htmlTable -DataTable ($global:HTMLGroupRemoveErrors | Select-Object Id,Name,GroupTypes,ObjectType,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRestoreSuccess.count -gt 0)
+            {
+                new-htmlSection -headerText ("Object Restore Success") {
+                    new-htmlTable -DataTable ($global:HTMLRestoreSuccess | Select-Object Id,Name) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
+            if ($global:HTMLRestoreErrors.count -gt 0)
+            {
+                new-htmlSection -headerText ("Object Restore Failures") {
+                    new-htmlTable -DataTable ($global:HTMLRestoreErrors | Select-Object Id,Name,ErrorMessage) -Filtering {
+                    } -AutoSize
+                }-HeaderTextAlignment "Left" -HeaderTextSize "16" -HeaderTextColor "White" -HeaderBackGroundColor "Black"  -CanCollapse -BorderRadius 10px -collapsed
+            }
+
             $global:htmlTime = $global:HTMLTime.GetEnumerator() | Sort-Object -property Value
 
             new-htmlSection -HeaderText ("Timline of Events"){
