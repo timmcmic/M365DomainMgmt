@@ -125,7 +125,7 @@ function remove-objectDependenciesViaDelete
 
         out-logfile -string "Adjusting the users proxy list to account for previously removed users."
 
-        $usersProxy = $usersProxy | where-Object { $_ -notIn $usersUPN }
+        $usersProxy = Compare-Object -referenceObject $usersProxy -differenceObject $usersUPN -property "ID" -passThru | where-object { $_.SideIndicator -eq "<=" }
 
         out-logfile -string $usersProxy.count   
 
