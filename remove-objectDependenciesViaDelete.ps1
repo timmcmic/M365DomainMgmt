@@ -196,6 +196,11 @@ function remove-objectDependenciesViaDelete
             $usersCombinedOriginal = $usersCombinedOriginal + $unifiedGroupsProxy
             out-logfile -string $usersCombinedOriginal.count
             out-xmlFile -itemToExport $usersCombinedOriginal -itemNameToExport $exportFiles.RestorableObjects
+            $unifiedGroupsProxy = @()
+        }
+        else
+        {
+            out-logfile -string "No need to combine restorable objects."
         }
 
         $attempt++
@@ -226,40 +231,16 @@ function remove-objectDependenciesViaDelete
     
     $global:htmlTime['StartRevertSOAChange']=Get-Date
 
-    if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and (($dirSyncUsers.count -gt 0) -or ($dirSyncGroups.count -gt 0)))
+    if ($global:HTMLDomainRemoved[0].errorMessage -eq "None" -and $usersCombinedOriginal.count -gt 0)
     {
-        if ($dirSyncUsers.count -gt 0)
-        {
-            out-logfile -string "Directory sync users present - change SOA back."
-
-            $global:htmlTime['BeginRevertSOAUsers']=Get-Date
-
-            update-DirSyncStatus -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -Objects $dirSyncUsers -userOrGroup "User" -enableOrDisable "Enable"
-        }
-        else 
-        {
-            out-logfile -string "All users were cloud only - proceed."
-        }
-
-        if ($dirSyncGroups.count -gt 0)
-        {
-            out-logfile -string "Directory sync users present - change SOA back."
-
-            $global:htmlTime['BeginRevertSOACloud']=Get-Date
-
-            update-DirSyncStatus -msGraphEnvironmentName $msGraphEnvironmentName -msGraphEnvironments $msGraphEnvironments -Objects $dirSyncGroups -userOrGroup "Group" -enableOrDisable "Enable"
-        }
-        else 
-        {
-            out-logfile -string "All groups were cloud only - proceed."
-        }
+        
     }
     elseif ($global:HTMLDomainRemoved[0].errorMessage -ne "None" -and (($dirSyncUsers.count -gt 0) -or ($dirSyncGroups.count -gt 0)))
     {
         out-logfile -string '++++++++++++++++++++++++++++++++++'
-        out-logfile -string "Multiple users or groups dir sync status changed to cloud only."
+        out-logfile -string "Multiple users and groups were soft deleted during this process."
         out-logfile -string "Domain was not removed successfully."
-        out-logfile -string "Rerun script and select restore dir sync status if you will not be fixing errors and removing domain."
+        out-logfile -string "Rerun script and select restore soft deleted objects if you will not be fixing errors and removing domain."
         out-logfile -string '++++++++++++++++++++++++++++++++++'
     }
     else 

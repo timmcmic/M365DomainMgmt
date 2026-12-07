@@ -205,6 +205,7 @@ Function Start-M365DomainManagement
     $msGraphGroupSync = "Group-OnPremisesSyncBehavior.ReadWrite.All"
     $msGraphUserSync = "User-OnPremisesSyncBehavior.ReadWrite.All"
     $msGraphApplication = "Application.ReadWrite.All"
+    
     $msGraphValues = @{}
     $msGraphValues['msGraphEnvironmentName']=$msGraphEnvironmentName
     $msGraphValues['msGraphTenantID']=$msGraphTenantID
@@ -370,6 +371,28 @@ Function Start-M365DomainManagement
         $msGraphValues.msGraphScopes += $msGraphApplication
 
         new-ExchangeOnlineConnection -msGraphEnvironmentName $exchangeOnlineEnvironment -exchangeOnlineCertificateThumbprint $exchangeOnlineCertificateThumbPrint -exchangeonlineAppID $exchangeOnlineAppID -exchangeOnlineOrganizationName $exchangeOnlineOrganizationName -exchangeOnlineEnvironments $exchangeOnlineEnvironments
+    }
+    elseif ($domainOperation -eq "RemoveDelete")
+    {
+        out-logfile -string "Domian operation is remove delete - adding enhanced graph scopes."
+
+        out-logfile -string "Specific user permissions required -> user.readwrite.all"
+
+        $msGraphUserPermissions = "User.ReadWrite.All"
+
+        out-logfile -string "Specific group permissions required -> group.readwrite.all"
+
+        $msGraphGroupPermissions = "Group.ReadWrite.All"
+
+        out-logfile -string "Specific graph permissions required to restore users -> User.DeleteRestore.All."
+
+        $msGraphScopeRestoreUser = "User.DeleteRestore.All"
+
+        $msGraphValues.msGraphScopes += $msGraphScopeDomain
+        $msGraphValues.msGraphScopes += $msGraphUserPermissions
+        $msGraphValues.msGraphScopes += $msGraphGroupPermissions
+        $msGraphValues.msGraphScopes += $msGraphApplication
+        $msGraphValues.msGraphScopes += $msGraphScopeRestoreUser
     }
     else 
     {
