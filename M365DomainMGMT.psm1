@@ -183,6 +183,10 @@ Function Start-M365DomainManagement
     $global:HTMLDomainRemoved = [System.Collections.Generic.List[PSObject]]::new()
     $global:HTMLDomainRemovedFailedState = [System.Collections.Generic.List[PSObject]]::new()
     $global:HTMLApplications = [System.Collections.Generic.List[PSObject]]::new()
+    $global:HTMLRemoveSuccess = [System.Collections.Generic.List[PSObject]]::new()
+    $global:HTMLRemoveErrors = [System.Collections.Generic.List[PSObject]]::new()
+    $global:HTMLRestoreSuccess = [System.Collections.Generic.List[PSObject]]::new()
+    $global:htmlRestoreErrors = [System.Collections.Generic.List[PSObject]]::new()
 
 
     #Create telemetry values.
