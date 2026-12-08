@@ -582,6 +582,8 @@ Function Start-M365DomainManagement
             $domainInfo = test-DomainName -domainName $domainName
             $global:htmlData['Domain Information'] = $domainInfo
 
+            test-rootDomain -domainName $domainName
+
             $global:htmlTime['ExportDomainInfo']=Get-Date
 
             out-xmlFile -itemToExport $domainInfo -itemNameToExport $exportNames.domainInfo
@@ -738,6 +740,10 @@ Function Start-M365DomainManagement
         $domainOperations.removeDelete
         {
             out-logfile -string "RemoveViaDelete"
+
+            $global:htmlTime['PerformUserSafetyChecks']=Get-Date
+
+            perform-userSafetyChecks -msGraphContext $msGraphContext -domainName $domainName
 
             $global:htmlTime['GetRemovalApproval']=Get-Date
             
