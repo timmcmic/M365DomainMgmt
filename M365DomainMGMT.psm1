@@ -409,7 +409,7 @@ Function Start-M365DomainManagement
 
     $global:htmlTime['CreateGraphConnection']=Get-Date
 
-    new-msGraphConnection -msGraphHashTable $msGraphValues -exportFile $exportNames.msGraphContext
+    $msGraphContext = new-msGraphConnection -msGraphHashTable $msGraphValues -exportFile $exportNames.msGraphContext
 
     $global:htmlTime['GetDomainName']=Get-Date
 
@@ -568,6 +568,10 @@ Function Start-M365DomainManagement
         $domainOperations.Remove 
         {
             out-logfile -string "Remove"
+
+            $global:htmlTime['PerformUserSafetyChecks']=Get-Date
+
+            perform-userSafetyChecks -msGraphContext $msGraphContext -domainName $domainName
 
             $global:htmlTime['GetRemovalApproval']=Get-Date
             

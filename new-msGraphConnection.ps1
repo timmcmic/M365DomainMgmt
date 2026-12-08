@@ -43,4 +43,6 @@ function new-msGraphConnection
     verify-msGraphScopes -context $msGraphContext -scopes $msGraphHashTable.msGraphScopes
 
     out-logfile -string "Exiting new-msGraphConnection"
+
+    return $msGraphContext
 }
